@@ -1,0 +1,34 @@
+# Scene demonstrating jittered supersampling for anti-aliasing
+# Compare this with samples_per_pixel: 1 vs 4 vs 16
+
+camera_pos: 0 0 5
+camera_fwd: 0 0 -1
+camera_up: 0 1 0
+camera_fov_ha: 45
+film_resolution: 640 480
+output_image: test_supersampling.png
+max_depth: 3
+samples_per_pixel: 16
+background: 0.05 0.05 0.1
+
+# Bright light
+point_light: 1 1 1 -3 4 3
+
+# Ambient
+ambient_light: 0.1 0.1 0.1
+
+# Red reflective sphere
+material: 0.2 0.1 0.1  0.8 0.2 0.2  0.8 0.8 0.8 100  0 0 0 1
+sphere: -1 0 0 0.5
+
+# Green refractive sphere (glass)
+material: 0.1 0.2 0.1  0.2 0.4 0.2  0.9 0.9 0.9 100  0.8 0.8 0.8 1.5
+sphere: 1 0 0 0.5
+
+# Blue diffuse sphere
+material: 0.1 0.1 0.2  0.2 0.2 0.8  0.5 0.5 0.5 50  0 0 0 1
+sphere: 0 -0.7 -0.5 0.5
+
+# White floor
+material: 0.2 0.2 0.2  0.7 0.7 0.7  0.3 0.3 0.3 20  0 0 0 1
+sphere: 0 -1000.5 0 1000

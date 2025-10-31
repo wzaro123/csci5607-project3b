@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project 3B - Ray Tracer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            color: black;
+        }
+        h1 {
+            border-bottom: 2px solid black;
+            padding-bottom: 10px;
+        }
+        h2 {
+            margin-top: 30px;
+        }
+        img {
+            max-width: 100%;
+            border: 1px solid black;
+            margin: 10px 0;
+        }
+        a {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSCI 5607 Project 3B - Ray Tracer</h1>
+
+    <h2>Source Code</h2>
+    <p><a href="raytracer_source.zip">Download Source Code (ZIP)</a></p>
+
+    <h2>Implementation Description</h2>
+    <p>
+        This ray tracer provides all of the required features: triangles with flat and smooth shading,
+        arbitrary camera placement, point and directional lights, Phong shading, shadows, reflections,
+        refractions and bounded recursion. It utilizes the Möller-Trumbore algorithm for
+        ray-triangle intersection and supports per-vertex normal interpolation for smooth shading.
+    </p>
+
+    <h3>Issues Encountered</h3>
+    <p>
+        The processing of normals for the triangles required careful front-face determination to light them correctly.
+        BVH construction needed spatial median splitting for balanced trees. OpenMP required thread-local
+        random number generators in order to avoid race conditions. Large scene files with 100k+ vertices were required.
+        Optimized parsing with reserved vectors.
+    </p>
+
+    <h3>Extra Credit Features Attempted</h3>
+    <ul>
+        <li>Box primitives (5 points)</li>
+        <li>Plane primitives (5 points)</li>
+        <li>Spot lights (5 points)</li>
+        <li>Jittered supersampling (5 points)</li>
+        <li>CSG operations (5 points)</li>
+        <li>OpenMP parallelization (10 points)</li>
+        <li>BVH acceleration structure (10 points)</li>
+    </ul>
+
+    <h2>Output Images</h2>
+
+    <h3>Required Test Scenes</h3>
+    <img src="ShadowTest.png" alt="Shadow Test">
+    <p>Shadow Test - 54 triangles</p>
+
+    <img src="outdoor.png" alt="Outdoor Scene">
+    <p>Outdoor Scene - Triangles and Spheres</p>
+
+    <img src="gear.png" alt="Gear">
+    <p>Gear Model - 6,676 triangles</p>
+
+    <img src="dragon.png" alt="Dragon">
+    <p>Stanford Dragon - 10,002 triangles</p>
+
+    <h3>Watch Challenge</h3>
+    <img src="watch_easy_mode.png" alt="Watch Easy Mode">
+    <p>Watch Model - 234,944 triangles</p>
+
+    <img src="watch_blue_and_gold.png" alt="Watch Challenge">
+    <p>Watch Challenge - 234,768 triangles at 1024x768</p>
+
+    <h3>Extra Credit Features</h3>
+    <img src="test_boxes.png" alt="Box Primitives">
+    <p>Box Primitives with Reflections</p>
+
+    <img src="test_planes.png" alt="Plane Primitive">
+    <p>Plane Primitive with Reflective Spheres</p>
+
+    <img src="test_supersampling.png" alt="Supersampling">
+    <p>Jittered Supersampling - 16 samples per pixel</p>
+
+    <img src="test_csg.png" alt="CSG Operations">
+    <p>CSG Boolean Operations</p>
+
+</body>
+</html>

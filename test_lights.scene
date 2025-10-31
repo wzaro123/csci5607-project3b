@@ -1,0 +1,40 @@
+# Scene demonstrating different light types
+# Point light, directional light, and spot light
+
+camera_pos: 0 2 8
+camera_fwd: 0 -0.2 -1
+camera_up: 0 1 0
+camera_fov_ha: 45
+film_resolution: 800 600
+output_image: test_lights.png
+max_depth: 2
+samples_per_pixel: 4
+background: 0.05 0.05 0.1
+
+# Point light (left side, warm)
+point_light: 1 0.8 0.6 -4 3 2
+
+# Directional light (from above, cool)
+directional_light: 0.4 0.4 0.5 0.3 -1 -0.2
+
+# Spot light (right side, focused, white)
+spot_light: 1 1 1 4 4 2 -0.7 -0.7 -0.3 0.3 0.5
+
+# Ambient
+ambient_light: 0.1 0.1 0.15
+
+# Left sphere - lit by point light
+material: 0.2 0.1 0.1  0.8 0.3 0.3  0.7 0.7 0.7 80  0 0 0 1
+sphere: -2 0.5 0 0.6
+
+# Center sphere - lit by directional
+material: 0.1 0.2 0.1  0.3 0.8 0.3  0.7 0.7 0.7 80  0 0 0 1
+sphere: 0 0.5 0 0.6
+
+# Right sphere - spot light target
+material: 0.1 0.1 0.2  0.3 0.3 0.8  0.8 0.8 0.8 100  0 0 0 1
+sphere: 2 0.5 0 0.6
+
+# Floor
+material: 0.2 0.2 0.2  0.7 0.7 0.7  0.3 0.3 0.3 20  0 0 0 1
+sphere: 0 -1000 0 1000
